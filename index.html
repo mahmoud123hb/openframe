@@ -687,12 +687,12 @@ a{color:inherit;text-decoration:none}
       target.y=(e.clientY/window.innerHeight-0.5)*2;
     },{passive:true});
 
-    var baseZ=22;
+    var baseZ=25;
     function resize(){
       var w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight;
       renderer.setSize(w,h,false);
       camera.aspect=w/h; camera.updateProjectionMatrix();
-      baseZ = 22 * Math.max(1, 1.45/camera.aspect);
+      baseZ = 25 * Math.max(1, 1.45/camera.aspect);
     }
     window.addEventListener('resize',resize); resize();
 
@@ -703,7 +703,7 @@ a{color:inherit;text-decoration:none}
       pointer.x=lerp(pointer.x,target.x,0.06); pointer.y=lerp(pointer.y,target.y,0.06);
       group.rotation.y = t*0.11 + pointer.x*0.22 + heroP*0.9;
       group.rotation.x = -0.03 + pointer.y*0.12;
-      group.position.y = -1.45 - heroP*4.4 + Math.sin(t*0.6)*0.05;
+      group.position.y = -0.95 - heroP*4.4 + Math.sin(t*0.6)*0.05;
       camera.position.z = baseZ - heroP*(baseZ*0.41);
       shadow.material.opacity = 1-heroP*0.8;
       shadow.scale.setScalar(1-heroP*0.25);
